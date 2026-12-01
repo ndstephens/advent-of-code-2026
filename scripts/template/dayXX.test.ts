@@ -6,11 +6,11 @@ const example = `
 `.trim();
 
 describe("Day XX", () => {
-  it("part 1 example", () => {
+  it("part 1: gives the expected answer for the puzzle example", () => {
     expect(part1(example)).toBe(0);
   });
 
-  it.skip("part 2 example", () => {
+  it.skip("part 2: gives the expected answer for the puzzle example", () => {
     expect(part2(example)).toBe(0);
   });
 });

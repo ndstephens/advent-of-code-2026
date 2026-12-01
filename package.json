@@ -2,11 +2,12 @@
   "name": "advent-of-code-2026",
   "version": "1.0.0",
   "scripts": {
-    "test": "vitest run",
-    "new": "tsx scripts/new.ts",
-    "day": "tsx scripts/run.ts",
-    "test:watch": "vitest",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "create-day": "tsx scripts/create-day.ts",
+    "check-example": "tsx scripts/check-example.ts",
+    "check-example:watch": "tsx scripts/check-example.ts --watch",
+    "solve-my-input": "tsx scripts/solve.ts",
+    "check-all-examples": "vitest run"
   },
   "type": "module",
   "private": "true",
