@@ -1,9 +1,19 @@
 import { chars } from '../../utils/input.ts';
 
 const waypointColors = ['r', 'o', 'y', 'g', 'b', 'v'] as const;
+const reversedWaypointColors = [
+  waypointColors[0],
+  ...waypointColors.slice(1).reverse(),
+];
+
 type WaypointColor = (typeof waypointColors)[number];
 
-function findDistance(startColor: string, endColor: string): number {
+//============================
+
+function findDistance(
+  startColor: WaypointColor,
+  endColor: WaypointColor,
+): number {
   const startValue = waypointColors.findIndex(
     (element) => element === startColor,
   );
@@ -34,13 +44,14 @@ function sumDistances(
 }
 
 export function part1(input: string): number {
-  const rows = chars(input);
-  return sumDistances(rows as WaypointColor[], 'r');
+  const colors = chars(input);
+  return sumDistances(colors as WaypointColor[], 'r');
 }
 
-//----------------
+//============================
 
 function rearrangeWaypoints(waypointsList: WaypointColor[]) {
+  // chose this method based on hypothetical efficiency on very long lists, but realistically could have just sorted
   const waypointColorTotals = waypointsList.reduce<
     Partial<Record<WaypointColor, number>>
   >((acc, color) => {
@@ -49,22 +60,16 @@ function rearrangeWaypoints(waypointsList: WaypointColor[]) {
     return acc;
   }, {});
 
-  const reversedWaypointColors = [
-    waypointColors[0],
-    ...waypointColors.slice(1).reverse(),
-  ];
-
   return reversedWaypointColors
     .map((color) => {
-      if (!waypointColorTotals[color]) return [];
-      const numOfColor = waypointColorTotals[color];
+      const numOfColor = waypointColorTotals[color] ?? 0;
       return new Array<WaypointColor>(numOfColor).fill(color);
     })
     .flat();
 }
 
 export function part2(input: string): number {
-  const rows = chars(input);
-  const reorderedWaypoints = rearrangeWaypoints(rows as WaypointColor[]);
+  const colors = chars(input);
+  const reorderedWaypoints = rearrangeWaypoints(colors as WaypointColor[]);
   return sumDistances(reorderedWaypoints, 'r');
 }
