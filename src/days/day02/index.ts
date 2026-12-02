@@ -1,32 +1,32 @@
 import { chars } from '../../utils/input.ts';
 
-const wayPointColors = ['r', 'o', 'y', 'g', 'b', 'v'] as const;
-type WayPointColor = (typeof wayPointColors)[number];
+const waypointColors = ['r', 'o', 'y', 'g', 'b', 'v'] as const;
+type WaypointColor = (typeof waypointColors)[number];
 
 function findDistance(startColor: string, endColor: string): number {
-  const startValue = wayPointColors.findIndex(
+  const startValue = waypointColors.findIndex(
     (element) => element === startColor,
   );
-  const endValue = wayPointColors.findIndex((element) => element === endColor);
+  const endValue = waypointColors.findIndex((element) => element === endColor);
 
-  const wayPointColorsLength = wayPointColors.length;
+  const waypointColorsLength = waypointColors.length;
 
   if (startValue === endValue) {
-    return wayPointColorsLength;
+    return waypointColorsLength;
   } else if (startValue < endValue) {
     return endValue - startValue;
   } else {
-    return wayPointColorsLength - (startValue - endValue);
+    return waypointColorsLength - (startValue - endValue);
   }
 }
 
 function sumDistances(
-  wayPointsList: WayPointColor[],
-  startingColor: WayPointColor,
+  waypointsList: WaypointColor[],
+  startingColor: WaypointColor,
 ): number {
   let previousColor = startingColor;
 
-  return wayPointsList.reduce((acc, color) => {
+  return waypointsList.reduce((acc, color) => {
     const distance = findDistance(previousColor, color);
     previousColor = color;
     return acc + distance;
@@ -35,10 +35,36 @@ function sumDistances(
 
 export function part1(input: string): number {
   const rows = chars(input);
-  return sumDistances(rows as WayPointColor[], 'r');
+  return sumDistances(rows as WaypointColor[], 'r');
+}
+
+//----------------
+
+function rearrangeWaypoints(waypointsList: WaypointColor[]) {
+  const waypointColorTotals = waypointsList.reduce<
+    Partial<Record<WaypointColor, number>>
+  >((acc, color) => {
+    const curCountOfColor = acc[color] ?? 0;
+    acc[color] = curCountOfColor + 1;
+    return acc;
+  }, {});
+
+  const reversedWaypointColors = [
+    waypointColors[0],
+    ...waypointColors.slice(1).reverse(),
+  ];
+
+  return reversedWaypointColors
+    .map((color) => {
+      if (!waypointColorTotals[color]) return [];
+      const numOfColor = waypointColorTotals[color];
+      return new Array<WaypointColor>(numOfColor).fill(color);
+    })
+    .flat();
 }
 
 export function part2(input: string): number {
   const rows = chars(input);
-  return 0;
+  const reorderedWaypoints = rearrangeWaypoints(rows as WaypointColor[]);
+  return sumDistances(reorderedWaypoints, 'r');
 }

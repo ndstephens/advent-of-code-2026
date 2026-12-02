@@ -31,7 +31,32 @@ describe("Day 02: Fulminating Farmland", () => {
     });
   });
 
-  it.skip("part 2: gives the expected answer for the puzzle example", () => {
-    expect(part2("")).toBe(0);
+  describe("part 2", () => {
+    // Each move should be the furthest one still available. Only the letters
+    // (not their original order) matter, since the program gets rearranged.
+    it("gives 32 for the example program rybryb", () => {
+      expect(part2("rybryb")).toBe(32);
+    });
+
+    it("gives 33 for vrvbvg", () => {
+      expect(part2("vrvbvg")).toBe(33);
+    });
+
+    it("gives 55 for groovyyoyo", () => {
+      expect(part2("groovyyoyo")).toBe(55);
+    });
+
+    it("gives 103 for roygbvroygbvroygbv", () => {
+      expect(part2("roygbvroygbvroygbv")).toBe(103);
+    });
+
+    it("gives the same answer however the original program is ordered", () => {
+      expect(part2("bbyyrr")).toBe(part2("rybryb"));
+    });
+
+    it("handles a single instruction", () => {
+      // red -> orange is 1
+      expect(part2("o")).toBe(1);
+    });
   });
 });
