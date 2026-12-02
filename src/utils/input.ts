@@ -8,6 +8,9 @@ export function readInput(path: string): string {
 /** Split input into lines. */
 export const lines = (input: string): string[] => input.split("\n");
 
+/** Split a string into an array of its individual characters. */
+export const chars = (s: string): string[] => [...s];
+
 /** Split input into blank-line separated blocks. */
 export const blocks = (input: string): string[] => input.split("\n\n");
 
